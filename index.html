@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <style></style>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Douglas Tomas - Videomaker</title>
+    <meta name="description"
+        content="Portfólio de aftermovies de festas e raves. Capturando a energia e emoção dos maiores eventos.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0a0a0a',
+                        foreground: '#f2f2f2',
+                        card: '#121212',
+                        'card-foreground': '#f2f2f2',
+                        primary: '#8FFF00', // Neon Green
+                        'primary-foreground': '#0a0a0a',
+                        secondary: '#1f1f1f',
+                        'secondary-foreground': '#f2f2f2',
+                        muted: '#2e2e2e',
+                        'muted-foreground': '#8c8c8c',
+                        border: '#2e2e2e',
+                        neon: '#8FFF00',
+                    },
+                    fontFamily: {
+                        display: ['Orbitron', 'sans-serif'],
+                        body: ['Rajdhani', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 3s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <img src="assets/logo.png" alt="TOMAS videomaker"
+            class="h-12 w-auto mb-6 drop-shadow-[0_0_8px_rgba(143,255,0,0.6)]">
+        <div class="neon-spinner"></div>
+        <div class="loading-text">Carregando</div>
+    </div>
+
+    <!-- Scan Flash Effect -->
+    <div class="scan-flash"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress">
+        <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar fixed top-0 left-0 right-0 z-50 py-3">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="relative z-10">
+                <img src="assets/logo.png" alt="TOMAS videomaker" class="h-6 md:h-7 w-auto">
+            </a>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden lg:flex items-center gap-0.5">
+                <li><a href="#"
+                        class="px-3 py-1.5 font-display text-[11px] uppercase tracking-wider text-muted-foreground hover:text-primary transition-all duration-300">Início</a>
+                </li>
+                <li><a href="#aftermovie-evento"
+                        class="px-3 py-1.5 font-display text-[11px] uppercase tracking-wider text-muted-foreground hover:text-primary transition-all duration-300">Eventos</a>
+                </li>
+                <li><a href="#aftermovie-dj"
+                        class="px-3 py-1.5 font-display text-[11px] uppercase tracking-wider text-muted-foreground hover:text-primary transition-all duration-300">DJ
+                        Sets</a></li>
+                <li><a href="#video-drop"
+                        class="px-3 py-1.5 font-display text-[11px] uppercase tracking-wider text-muted-foreground hover:text-primary transition-all duration-300">Drops</a>
+                </li>
+                <li><a href="#"
+                        class="px-3 py-1.5 font-display text-[11px] uppercase tracking-wider text-muted-foreground hover:text-primary transition-all duration-300">Sobre</a>
+                </li>
+                <li><a href="#"
+                        class="px-3 py-1.5 font-display text-[11px] uppercase tracking-wider text-muted-foreground hover:text-primary transition-all duration-300">Contato</a>
+                </li>
+            </ul>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden relative z-10 p-1.5 text-foreground">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="fixed inset-0 bg-background/98 backdrop-blur-xl lg:hidden transition-all duration-400 opacity-0 pointer-events-none z-50 flex flex-col items-center justify-center">
+            <ul class="flex flex-col items-center gap-6 mb-8">
+                <li><a href="#"
+                        class="mobile-link font-display text-lg uppercase tracking-wider text-foreground hover:text-primary transition-colors">Início</a>
+                </li>
+                <li><a href="#aftermovie-evento"
+                        class="mobile-link font-display text-lg uppercase tracking-wider text-foreground hover:text-primary transition-colors">Eventos</a>
+                </li>
+                <li><a href="#aftermovie-dj"
+                        class="mobile-link font-display text-lg uppercase tracking-wider text-foreground hover:text-primary transition-colors">DJ
+                        Sets</a></li>
+                <li><a href="#video-drop"
+                        class="mobile-link font-display text-lg uppercase tracking-wider text-foreground hover:text-primary transition-colors">Drops</a>
+                </li>
+            </ul>
+
+            <button id="mobile-menu-close"
+                class="p-4 text-foreground hover:text-primary transition-colors rounded-full border border-white/10 bg-white/5">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-[100svh] w-full overflow-hidden">
+            <!-- Background Video -->
+            <div class="absolute inset-0 flex items-center justify-center bg-background">
+                <video id="hero-video" class="min-w-full min-h-full w-auto h-auto object-cover"
+                    style="object-position: center center;" autoplay muted loop playsinline poster="assets/logo.png">
+                    <!-- Source will be set by JS based on device -->
+                </video>
+            </div>
+
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-background/50 to-background/95"></div>
+
+            <!-- Content -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+                <div class="mb-4 md:mb-6">
+                    <img src="assets/logo.png" alt="TOMAS videomaker"
+                        class="h-10 sm:h-12 md:h-16 lg:h-20 w-auto mx-auto">
+                </div>
+                <p
+                    class="max-w-lg mx-auto text-sm sm:text-base md:text-lg text-foreground/90 font-body font-light mb-6 md:mb-8 px-4">
+                    <span style="font-weight: 750;"
+                        class="inline-block px-4 py-2 bg-primary/10 backdrop-blur-sm rounded-lg border border-primary/20 shadow-[0_0_15px_rgba(143,255,0,0.1)]">
+                        Capturando a energia e emoção das <br> maiores festas em aftermovies imersivos
+                    </span>
+                </p>
+                <a href="#aftermovie-evento"
+                    class="btn-neon group relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold uppercase tracking-wider rounded-md">
+                    <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                    <span>Explorar Vídeos</span>
+                </a>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2">
+                <i data-lucide="chevron-down" class="w-5 h-5 text-primary animate-bounce"></i>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="bg-background">
+
+            <!-- Aftermovie Evento -->
+            <section id="aftermovie-evento" class="py-10 md:py-14">
+                <div class="container mx-auto px-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                        <h2 class="section-title text-xl sm:text-2xl md:text-3xl font-bold">Aftermovie Evento</h2>
+                        <a href="#"
+                            class="inline-flex items-center gap-1.5 text-primary font-display text-xs uppercase tracking-wider hover:gap-3 transition-all group">
+                            Ver todos <i data-lucide="arrow-right"
+                                class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
+                        </a>
+                    </div>
+                    <div id="container-aftermovie-evento"
+                        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
+                        <!-- Content injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <div class="h-px bg-border/20 mx-auto max-w-4xl"></div>
+
+            <!-- Aftermovie DJ -->
+            <section id="aftermovie-dj" class="py-10 md:py-14">
+                <div class="container mx-auto px-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                        <h2 class="section-title text-xl sm:text-2xl md:text-3xl font-bold">Aftermovie DJ</h2>
+                        <a href="#"
+                            class="inline-flex items-center gap-1.5 text-primary font-display text-xs uppercase tracking-wider hover:gap-3 transition-all group">
+                            Ver todos <i data-lucide="arrow-right"
+                                class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
+                        </a>
+                    </div>
+                    <div id="container-aftermovie-dj"
+                        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
+                        <!-- Content injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <div class="h-px bg-border/20 mx-auto max-w-4xl"></div>
+
+            <!-- Video Drop -->
+            <section id="video-drop" class="py-10 md:py-14">
+                <div class="container mx-auto px-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                        <h2 class="section-title text-xl sm:text-2xl md:text-3xl font-bold">Vídeo Drop</h2>
+                        <a href="#"
+                            class="inline-flex items-center gap-1.5 text-primary font-display text-xs uppercase tracking-wider hover:gap-3 transition-all group">
+                            Ver todos <i data-lucide="arrow-right"
+                                class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
+                        </a>
+                    </div>
+                    <div id="container-video-drop"
+                        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
+                        <!-- Content injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-card border-t border-border py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-6">
+                <div class="text-center md:text-left">
+                    <img src="assets/logo.png" alt="TOMAS videomaker" class="h-6 w-auto mx-auto md:mx-0">
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 text-xs">
+                    <a href="#" class="text-muted-foreground hover:text-primary transition-colors">Início</a>
+                    <a href="#aftermovie-evento"
+                        class="text-muted-foreground hover:text-primary transition-colors">Eventos</a>
+                    <a href="#aftermovie-dj" class="text-muted-foreground hover:text-primary transition-colors">DJ
+                        Sets</a>
+                    <a href="#video-drop" class="text-muted-foreground hover:text-primary transition-colors">Drops</a>
+                    <a href="#" class="text-muted-foreground hover:text-primary transition-colors">Sobre</a>
+                    <a href="#" class="text-muted-foreground hover:text-primary transition-colors">Contato</a>
+                </div>
+                <div class="flex justify-center md:justify-end gap-3">
+                    <a href="https://www.instagram.com/eudouglastomas/" target="_blank" rel="noopener noreferrer"
+                        class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://wa.me/5521980637643" target="_blank" rel="noopener noreferrer"
+                        class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-border pt-6 text-center">
+                <p class="text-muted-foreground text-xs">
+                    © <span id="year"></span> TOMAS videomaker. Todos os direitos reservados.
+                </p>
+                <p class="text-muted-foreground/60 text-[10px] mt-2">
+                    Desenvolvido por <a href="https://instagram.com/icaro.vitorr" target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-primary font-bold hover:text-primary/80 transition-colors">Icaro Vitor</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div id="video-modal"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/95 hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-2xl rounded-lg overflow-hidden bg-card shadow-2xl animate-scale-in">
+            <!-- Close Button -->
+            <button id="close-modal"
+                class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-background/80 backdrop-blur-sm flex items-center justify-center text-foreground hover:bg-primary hover:text-primary-foreground transition-all">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Video Player -->
+            <div class="relative aspect-[9/16] max-h-[65vh] bg-background">
+                <video id="modal-video-player" class="w-full h-full object-contain" controls playsinline>
+                    <source src="" type="video/mp4">
+                </video>
+            </div>
+
+            <!-- Video Details -->
+            <div class="p-4">
+                <span id="modal-category"
+                    class="inline-block px-2 py-0.5 bg-primary/20 text-primary rounded-full text-[10px] font-display uppercase tracking-wider mb-2">Category</span>
+                <h2 id="modal-title" class="font-display text-base md:text-lg font-bold text-foreground mb-1">Title</h2>
+                <p id="modal-description" class="text-muted-foreground text-sm mb-3">Description</p>
+                <div class="flex items-center gap-4 text-xs text-muted-foreground">
+                    <span class="flex items-center gap-1.5">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                        <span id="modal-views">0</span>
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                        <span id="modal-duration">0:00</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
